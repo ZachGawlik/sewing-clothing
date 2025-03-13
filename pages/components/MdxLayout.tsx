@@ -62,6 +62,8 @@ export type MdxLayoutProps = {
   meta: {
     title: string;
     description: string;
+    created?: string;
+    updated?: string;
   };
 };
 
@@ -77,6 +79,20 @@ const MdxLayout = ({ children, showFooter, meta }: MdxLayoutProps) => {
       <MDXProvider components={components}>
         <main className="prose prose-invert">
           <h1>{meta.title}</h1>
+          <div className='text-right'>
+            <div className="grid gap-1 justify-end text-right italic text-sm" css={css`
+              grid-template-columns: max-content max-content;
+            `}>
+              {meta.created && <>
+                <div>Created:</div>
+                <div>{meta.created}</div>
+              </>}
+              {meta.updated && <>
+                <div>Updated:</div>
+                <div>{meta.updated}</div>
+              </>}
+            </div>
+          </div>
           {children}
         </main>
       </MDXProvider>
