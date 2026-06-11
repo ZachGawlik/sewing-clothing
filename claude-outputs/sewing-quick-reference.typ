@@ -62,7 +62,7 @@
   fill: ink,
 )
 
-#title-block("Ease Allowances", "01 / 05")
+#title-block("Ease Allowances", "01 / 06")
 
 #table(
   columns: (1.1fr, 0.8fr, 0.8fr, 0.8fr, 2.2fr),
@@ -90,7 +90,7 @@
   fill: paper,
 )
 
-#title-block("Stitch Stretch Capacity", "02 / 05")
+#title-block("Stitch Stretch Capacity", "02 / 06")
 
 #table(
   columns: (2fr, 0.7fr, 2.3fr),
@@ -121,13 +121,13 @@
   fill: paper,
 )
 
-#title-block("Gutermann Mara", "03 / 05")
+#title-block("Gutermann Mara", "03 / 06")
 
 #table(
-  columns: (1.8fr, 0.8fr, 1fr),
+  columns: (auto, auto, auto),
   fill: tbl-fill,
   stroke: tbl-stroke,
-  inset: (x: 10pt, y: 10pt),
+  inset: (x: 14pt, y: 10pt),
   col-head[Line], col-head[Tex], col-head[Needle (EU)],
   [Mara 11],        [265], [160+],
   [Mara 15],        [200], [160],
@@ -149,7 +149,7 @@
 #pagebreak()
 #set page(
   paper: "us-letter",
-  flipped: true,
+  flipped: false,
   margin: (x: 0.95in, y: 0.9in),
   fill: paper,
 )
@@ -164,7 +164,7 @@
   ]
 }
 
-#title-block("Needle Size → Tex Range", "04 / 05")
+#title-block("Needle Size → Tex Range", "04 / 06")
 
 #table(
   columns: (0.5fr, 0.7fr, 4fr),
@@ -193,7 +193,7 @@
 #pagebreak()
 #set page(
   paper: "us-letter",
-  flipped: true,
+  flipped: false,
   margin: (x: 0.95in, y: 0.9in),
   fill: paper,
 )
@@ -216,10 +216,10 @@
   ..make-inch-rows(start, end),
 )
 
-#title-block("Inches ↔ Centimeters", "05 / 05")
+#title-block("Inches ↔ Centimeters", "05 / 06")
 
 #grid(
-  columns: (1fr, 1fr),
+  columns: (auto, 1fr),
   gutter: 32pt,
   align: top,
   // Left: fractions — table placed directly so auto column measures only table width
@@ -246,14 +246,55 @@
     [3½″], [8.9],
     [4″],  [10.2],
   ),
-  // Right: 4 sub-tables of 15 rows — grid placed directly in 1fr column
+  // Right: 3 sub-tables of 20 rows — grid placed directly in 1fr column
   grid(
-    columns: (1fr, 1fr, 1fr, 1fr),
+    columns: (1fr, 1fr, 1fr),
     gutter: 16pt,
-    inch-sub-table(1, 15),
-    inch-sub-table(16, 30),
-    inch-sub-table(31, 45),
-    inch-sub-table(46, 60),
+    inch-sub-table(1, 20),
+    inch-sub-table(21, 40),
+    inch-sub-table(41, 60),
   ),
 )
 
+// ── Page 6: oz/yd² ↔ GSM ─────────────────────────────────────────────────────
+
+#pagebreak()
+#set page(
+  paper: "us-letter",
+  flipped: false,
+  margin: (x: 0.95in, y: 0.9in),
+  fill: paper,
+)
+
+#let fmt-oz(i) = {
+  if calc.rem(i, 2) == 0 { str(int(i / 2)) }
+  else { str(int((i - 1) / 2)) + ".5" }
+}
+
+#let make-oz-rows(start, end) = {
+  let rows = ()
+  for i in range(start, end + 1) {
+    rows.push([#fmt-oz(i)])
+    rows.push([#int(calc.round(float(i) * 0.5 * 33.9057))])
+  }
+  rows
+}
+
+#let oz-sub-table(start, end) = table(
+  columns: (auto, auto),
+  fill: tbl-fill,
+  stroke: tbl-stroke,
+  inset: (x: 14pt, y: 9pt),
+  col-head[oz/yd²], col-head[GSM],
+  ..make-oz-rows(start, end),
+)
+
+#title-block("oz/yd² ↔ GSM", "06 / 06")
+
+#grid(
+  columns: (auto, auto),
+  gutter: 32pt,
+  align: top,
+  oz-sub-table(1, 16),
+  oz-sub-table(17, 32),
+)
