@@ -344,3 +344,70 @@
   btn-cell(30), btn-cell(32), btn-cell(36), btn-cell(40),
   btn-cell(44), btn-cell(48), btn-cell(54), btn-cell(60),
 )
+
+#v(1fr)
+
+#{
+  // Tape-measure ruler spanning full text width
+  // Inches (ticks above baseline) · Centimeters (ticks below baseline)
+  let rb-y  = 22pt   // baseline y from block top
+  let blk-h = 46pt   // total block height
+  let ti-in = 14pt   // whole inch tick height
+  let ti-hf = 9pt    // ½" tick
+  let ti-qt = 6pt    // ¼" tick
+  let ti-ei = 3.5pt  // ⅛" tick
+  let ti-sx = 1.5pt  // 1/16" tick
+  let tc-cm = 11pt   // whole cm tick
+  let tc-hf = 6.5pt  // 5 mm tick
+  let tc-mm = 3pt    // 1 mm tick
+
+  block(width: 100%, height: blk-h)[
+    #{
+      // Baseline
+      place(left + top, dy: rb-y,
+        line(length: 100%, stroke: 0.7pt + ink)
+      )
+
+      // Inch ticks above baseline (0 to ~6½")
+      for i in range(0, 106) {
+        let x   = float(i) * (1in / 16)
+        let rem = calc.rem(i, 16)
+        let t   = if rem == 0             { ti-in }
+             else if rem == 8             { ti-hf }
+             else if calc.rem(i, 4) == 0  { ti-qt }
+             else if calc.rem(i, 2) == 0  { ti-ei }
+             else                         { ti-sx }
+        place(left + top, dx: x, dy: rb-y - t,
+          line(start: (0pt, 0pt), end: (0pt, t), stroke: 0.5pt + ink)
+        )
+        if rem == 0 {
+          place(left + top, dx: x - 2.5pt, dy: 1pt,
+            text(size: 7pt, fill: ink, str(int(i / 16)))
+          )
+        }
+      }
+
+      // Cm ticks below baseline (0 to 16 cm)
+      for i in range(0, 17) {
+        let xcm = float(i) * 10mm
+        if xcm <= 6.6in {
+          place(left + top, dx: xcm, dy: rb-y,
+            line(start: (0pt, 0pt), end: (0pt, tc-cm), stroke: 0.5pt + ink)
+          )
+          place(left + top, dx: xcm - 3pt, dy: rb-y + tc-cm + 1pt,
+            text(size: 7pt, fill: dim, str(i))
+          )
+          for j in range(1, 10) {
+            let xmm = xcm + float(j) * 1mm
+            if xmm <= 6.6in {
+              let tc = if j == 5 { tc-hf } else { tc-mm }
+              place(left + top, dx: xmm, dy: rb-y,
+                line(start: (0pt, 0pt), end: (0pt, tc), stroke: 0.5pt + ink)
+              )
+            }
+          }
+        }
+      }
+    }
+  ]
+}
