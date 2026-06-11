@@ -299,22 +299,37 @@
   fill: paper,
 )
 
+#let gcd(a, b) = if b == 0 { a } else { gcd(b, calc.rem(a, b)) }
+
+#let fmt-inch-frac(ligne) = {
+  let total = int(calc.round(float(ligne) / 40 * 16))
+  let whole = int(total / 16)
+  let rem   = calc.rem(total, 16)
+  if rem == 0 {
+    str(whole) + "″"
+  } else {
+    let g   = gcd(rem, 16)
+    let num = int(rem / g)
+    let den = int(16 / g)
+    let frac = str(num) + "/" + str(den) + "″"
+    if whole == 0 { frac } else { str(whole) + "-" + frac }
+  }
+}
+
 #let btn-cell(ligne) = {
   let diam   = float(ligne) * 0.635mm
   let mm-val = calc.round(float(ligne) * 0.635, digits: 1)
-  let in-val = calc.round(float(ligne) / 40, digits: 2)
   align(center)[
-    box(
+    #ellipse(
       width:  diam,
       height: diam,
       stroke: 0.8pt + ink,
       fill:   none,
-      radius: 50%,
     )
-    v(5pt)
-    text(size: 11pt, weight: "bold")[#str(ligne)L]
-    linebreak()
-    text(size: 8.5pt, fill: dim)[#str(mm-val) mm · #str(in-val)″]
+    #v(5pt)
+    #text(size: 11pt, weight: "bold")[#str(ligne)L]
+    #linebreak()
+    #text(size: 8.5pt, fill: dim)[#str(mm-val) mm · #fmt-inch-frac(ligne)]
   ]
 }
 
