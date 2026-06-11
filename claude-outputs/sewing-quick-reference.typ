@@ -335,9 +335,6 @@
 
 #title-block("Button Sizes", "06 / 06")
 
-#text(size: 8.5pt, fill: dim, style: "normal")[Print at 100% scale — do not scale to fit — then place any button over its circle to identify the size.]
-#v(1.1em)
-
 #grid(
   columns: (1fr, 1fr, 1fr, 1fr),
   row-gutter: 20pt,
