@@ -62,7 +62,7 @@
   fill: ink,
 )
 
-#title-block("Ease Allowances", "01 / 06")
+#title-block("Ease Allowances", "01 / 05")
 
 #table(
   columns: (1.1fr, 0.8fr, 0.8fr, 0.8fr, 2.2fr),
@@ -90,7 +90,7 @@
   fill: paper,
 )
 
-#title-block("Stitch Stretch Capacity", "02 / 06")
+#title-block("Stitch Stretch Capacity", "02 / 05")
 
 #table(
   columns: (2fr, 0.7fr, 2.3fr),
@@ -111,7 +111,7 @@
 
 #note[Stretch % = approximate elongation before the seam breaks. Wovens: ~0%. Lightweight jersey: ~50%. Activewear/spandex blends: up to 100%.]
 
-// ── Page 3: Gutermann Mara ────────────────────────────────────────────────────
+// ── Page 3: Needle & Thread ───────────────────────────────────────────────────
 
 #pagebreak()
 #set page(
@@ -121,40 +121,7 @@
   fill: paper,
 )
 
-#title-block("Gutermann Mara", "03 / 06")
-
-#table(
-  columns: (auto, auto, auto),
-  fill: tbl-fill,
-  stroke: tbl-stroke,
-  inset: (x: 14pt, y: 10pt),
-  col-head[Line], col-head[Tex], col-head[Needle (EU)],
-  [Mara 11],        [265], [160+],
-  [Mara 15],        [200], [160],
-  [Mara 30],        [100], [120],
-  [Mara 50],        [60],  [90–100],
-  [Mara 70],        [40],  [80–90],
-  [MaraFlex 120],   [38],  [80],
-  [Mara 100],       [30],  [70–80],
-  [Mara 120],       [25],  [65–70],
-  [Mara 150],       [20],  [65],
-  [Mara 220],       [13],  [60],
-)
-#line(length: 100%, stroke: 1.5pt + ink)
-
-#note[MaraFlex 120 is a stretch/elastic thread. Higher Mara number = finer thread = lower Tex.]
-
-// ── Page 4: Needle Size → Tex Range ──────────────────────────────────────────
-
-#pagebreak()
-#set page(
-  paper: "us-letter",
-  flipped: false,
-  margin: (x: 0.95in, y: 0.9in),
-  fill: paper,
-)
-
-#let tex-bar(lo, hi, max: 160) = {
+#let tex-bar(lo, hi, max: 270) = {
   let l = float(lo) / float(max) * 100%
   let w = float(hi - lo) / float(max) * 100%
   box(width: 100%, height: 11pt)[
@@ -164,29 +131,30 @@
   ]
 }
 
-#title-block("Needle Size → Tex Range", "04 / 06")
+#title-block("Needle & Thread", "03 / 05")
 
 #table(
-  columns: (0.5fr, 0.7fr, 4fr),
+  columns: (auto, auto, 1.6fr, 2.5fr),
   fill: tbl-fill,
   stroke: tbl-stroke,
   inset: (x: 10pt, y: 8pt),
-  col-head[Needle], col-head[Tex Range], col-head[Visual Range  (Tex 0 → 160)],
-  [60],  [18–25],   tex-bar(18, 25),
-  [65],  [18–27],   tex-bar(18, 27),
-  [70],  [25–35],   tex-bar(25, 35),
-  [75],  [27–40],   tex-bar(27, 40),
-  [80],  [35–50],   tex-bar(35, 50),
-  [90],  [45–60],   tex-bar(45, 60),
-  [100], [55–75],   tex-bar(55, 75),
-  [110], [70–90],   tex-bar(70, 90),
-  [120], [90–120],  tex-bar(90, 120),
-  [130], [110–135], tex-bar(110, 135),
-  [140], [120–150], tex-bar(120, 150),
+  col-head[Needle (EU)], col-head[Tex Range], col-head[Gutermann Mara], col-head[Tex  (0 → 270)],
+  [60],   [18–25],   [Mara 220],                          tex-bar(18, 25),
+  [65],   [18–27],   [Mara 150 · Mara 120],               tex-bar(18, 27),
+  [70],   [25–35],   [Mara 120 · Mara 100],               tex-bar(25, 35),
+  [75],   [27–40],   [Mara 100],                          tex-bar(27, 40),
+  [80],   [35–50],   [Mara 100 · MaraFlex 120 · Mara 70], tex-bar(35, 50),
+  [90],   [45–60],   [Mara 70 · Mara 50],                 tex-bar(45, 60),
+  [100],  [55–75],   [Mara 50],                           tex-bar(55, 75),
+  [110],  [70–90],   [—],                                 tex-bar(70, 90),
+  [120],  [90–120],  [Mara 30],                           tex-bar(90, 120),
+  [130],  [110–135], [—],                                 tex-bar(110, 135),
+  [140],  [120–150], [—],                                 tex-bar(120, 150),
+  [160+], [140+],    [Mara 15 · Mara 11],                 tex-bar(140, 270),
 )
 #line(length: 100%, stroke: 1.5pt + ink)
 
-#note[Ranges overlap intentionally. Sweet spot: thread fills ~40–60% of the needle eye. Too thin risks skipped stitches; too thick causes shredding or needle breakage.]
+#note[Gutermann Mara has no thread in the 70–90 or 110–150 Tex range. MaraFlex 120 is a stretch/elastic thread. Sweet spot: thread fills ~40–60% of the needle eye.]
 
 // ── Page 5: Inches ↔ Centimeters ─────────────────────────────────────────────
 
@@ -216,7 +184,7 @@
   ..make-inch-rows(start, end),
 )
 
-#title-block("Inches ↔ Centimeters", "05 / 06")
+#title-block("Inches ↔ Centimeters", "04 / 05")
 
 #grid(
   columns: (auto, 1fr),
@@ -289,7 +257,7 @@
   ..make-oz-rows(start, end),
 )
 
-#title-block("oz/yd² ↔ GSM", "06 / 06")
+#title-block("oz/yd² ↔ GSM", "05 / 05")
 
 #grid(
   columns: (auto, auto),

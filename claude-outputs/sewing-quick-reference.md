@@ -43,49 +43,29 @@ Match stitch stretch to fabric stretch — under-stretchy seams pop on first wea
 
 ---
 
-## Gutermann Mara Thread Lines
+## Needle & Thread
 
 ```
-GUTERMANN MARA THREAD LINES
-─────────────────────────────────────────
- Line           │  Tex  │  Needle (EU)
-────────────────┼───────┼───────────────
- Mara 11        │  265  │  160+
- Mara 15        │  200  │  160
- Mara 30        │  100  │  120
- Mara 50        │   60  │  90–100
- Mara 70        │   40  │  80–90
- MaraFlex 120   │   38  │  80           ← stretch thread
- Mara 100       │   30  │  70–80
- Mara 120       │   25  │  65–70
- Mara 150       │   20  │  65
- Mara 220       │   13  │  60
-────────────────┴───────┴───────────────
-Higher Mara # = finer thread = lower Tex
+NEEDLE SIZE → TEX RANGE → GUTERMANN MARA
+──────────────────────────────────────────────────────────────────────────────────────
+ Needle (EU) │ Tex Range │ Gutermann Mara                    │ Tex (0 → 270)
+─────────────┼───────────┼───────────────────────────────────┼──────────────────────
+  60         │  18–25    │ Mara 220                          │ █
+  65         │  18–27    │ Mara 150 · Mara 120               │ █
+  70         │  25–35    │ Mara 120 · Mara 100               │ ██
+  75         │  27–40    │ Mara 100                          │ ███
+  80         │  35–50    │ Mara 100 · MaraFlex 120 · Mara 70 │ ████
+  90         │  45–60    │ Mara 70 · Mara 50                 │ █████
+ 100         │  55–75    │ Mara 50                           │ ██████
+ 110         │  70–90    │ —                                 │ ███████
+ 120         │  90–120   │ Mara 30                           │ ████████████
+ 130         │ 110–135   │ —                                 │ ████████████
+ 140         │ 120–150   │ —                                 │ █████████████
+ 160+        │  140+     │ Mara 15 · Mara 11                 │ ████████████████████
+─────────────┴───────────┴───────────────────────────────────┴──────────────────────
+MaraFlex 120 is a stretch/elastic thread. Mara has no thread in the 70–90 or 110–150 Tex range.
+Sweet spot: thread fills ~40–60% of the needle eye.
 ```
-
----
-
-## Needle Size → Thread Tex Range
-
-```
-Needle │ Tex Range    │▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
-───────┼──────────────┤  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150
-  60   │  Tex 18–25   │        ████████
-  65   │  Tex 18–27   │        ██████████
-  70   │  Tex 25–35   │              ████████████
-  75   │  Tex 27–40   │               ██████████████
-  80   │  Tex 35–50   │                    ██████████████
-  90   │  Tex 45–60   │                         ██████████████
- 100   │  Tex 55–75   │                              ██████████████
- 110   │  Tex 70–90   │                                   ████████████████
- 120   │  Tex 90–120  │                                        ████████████████████
- 130   │  Tex 110–135 │                                             ████████████████████
- 140   │  Tex 120–150 │                                                  ████████████████████
-```
-
-Ranges overlap intentionally. Sweet spot: thread fills ~40–60% of the needle eye.
-Too thin risks skipped stitches; too thick causes shredding or needle breakage.
 
 ---
 
