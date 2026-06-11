@@ -134,3 +134,35 @@ OZ/YD² ↔ GSM  (1 oz/yd² = 33.9057 g/m²)
 ```
 
 1 oz/yd² = 33.9057 g/m² (GSM) exactly.
+
+---
+
+## Button Sizes
+
+1 Ligne (L) = 1/40 inch = 0.635 mm
+
+```
+BUTTON SIZES  (1 L = 0.635 mm = 1/40")
+─────────────────────────────────────────────────────────
+ Ligne │   mm   │   in   │ Common Use
+───────┼────────┼────────┼──────────────────────────────
+  14 L │   8.9  │  0.35  │ Collar stays, tiny closures
+  16 L │  10.2  │  0.40  │ Shirt collar, cuffs
+  18 L │  11.4  │  0.45  │ Shirt cuffs, fine blouses
+  20 L │  12.7  │  0.50  │ Shirt placket (standard)
+  22 L │  14.0  │  0.55  │ Trouser waistband, small
+  24 L │  15.2  │  0.60  │ Trouser waistband, skirts
+  26 L │  16.5  │  0.65  │ Casual shirts, chinos
+  28 L │  17.8  │  0.70  │ Sport jacket (small)
+  30 L │  19.1  │  0.75  │ Jacket button (standard)
+  32 L │  20.3  │  0.80  │ Jacket button (large)
+  36 L │  22.9  │  0.90  │ Suit jacket, blazer
+  40 L │  25.4  │  1.00  │ Overcoat (small)
+  44 L │  27.9  │  1.10  │ Coat button
+  48 L │  30.5  │  1.20  │ Coat button (large)
+  54 L │  34.3  │  1.35  │ Overcoat (standard)
+  60 L │  38.1  │  1.50  │ Overcoat (statement)
+───────┴────────┴────────┴──────────────────────────────
+```
+
+PDF page has actual-size circles — print at 100% scale (no fit-to-page) and place button over matching circle.

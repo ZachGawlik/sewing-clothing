@@ -62,7 +62,7 @@
   fill: ink,
 )
 
-#title-block("Ease Allowances", "01 / 05")
+#title-block("Ease Allowances", "01 / 06")
 
 #table(
   columns: (1.1fr, 0.8fr, 0.8fr, 0.8fr, 2.2fr),
@@ -90,7 +90,7 @@
   fill: paper,
 )
 
-#title-block("Stitch Stretch Capacity", "02 / 05")
+#title-block("Stitch Stretch Capacity", "02 / 06")
 
 #table(
   columns: (2fr, 0.7fr, 2.3fr),
@@ -131,7 +131,7 @@
   ]
 }
 
-#title-block("Needle & Thread", "03 / 05")
+#title-block("Needle & Thread", "03 / 06")
 
 #table(
   columns: (auto, auto, 1fr),
@@ -206,7 +206,7 @@
   ..make-inch-rows(start, end),
 )
 
-#title-block("Inches ↔ Centimeters", "04 / 05")
+#title-block("Inches ↔ Centimeters", "04 / 06")
 
 #grid(
   columns: (auto, 1fr),
@@ -279,7 +279,7 @@
   ..make-oz-rows(start, end),
 )
 
-#title-block("oz/yd² ↔ GSM", "05 / 05")
+#title-block("oz/yd² ↔ GSM", "05 / 06")
 
 #grid(
   columns: (auto, auto),
@@ -287,4 +287,48 @@
   align: top,
   oz-sub-table(1, 16),
   oz-sub-table(17, 32),
+)
+
+// ── Page 6: Button Sizes ──────────────────────────────────────────────────────
+
+#pagebreak()
+#set page(
+  paper: "us-letter",
+  flipped: false,
+  margin: (x: 0.95in, y: 0.9in),
+  fill: paper,
+)
+
+#let btn-cell(ligne) = {
+  let diam   = float(ligne) * 0.635mm
+  let mm-val = calc.round(float(ligne) * 0.635, digits: 1)
+  let in-val = calc.round(float(ligne) / 40, digits: 2)
+  align(center)[
+    box(
+      width:  diam,
+      height: diam,
+      stroke: 0.8pt + ink,
+      fill:   none,
+      radius: 50%,
+    )
+    v(5pt)
+    text(size: 11pt, weight: "bold")[#str(ligne)L]
+    linebreak()
+    text(size: 8.5pt, fill: dim)[#str(mm-val) mm · #str(in-val)″]
+  ]
+}
+
+#title-block("Button Sizes", "06 / 06")
+
+#text(size: 8.5pt, fill: dim, style: "normal")[Print at 100% scale — do not scale to fit — then place any button over its circle to identify the size.]
+#v(1.1em)
+
+#grid(
+  columns: (1fr, 1fr, 1fr, 1fr),
+  row-gutter: 20pt,
+  align: center,
+  btn-cell(14), btn-cell(16), btn-cell(18), btn-cell(20),
+  btn-cell(22), btn-cell(24), btn-cell(26), btn-cell(28),
+  btn-cell(30), btn-cell(32), btn-cell(36), btn-cell(40),
+  btn-cell(44), btn-cell(48), btn-cell(54), btn-cell(60),
 )
