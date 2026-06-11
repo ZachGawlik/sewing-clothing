@@ -335,71 +335,32 @@
 
 #title-block("Button Sizes", "06 / 06")
 
-#grid(
-  columns: (1fr, 1fr, 1fr, 1fr),
-  row-gutter: 20pt,
-  align: center,
-  btn-cell(14), btn-cell(16), btn-cell(18), btn-cell(20),
-  btn-cell(22), btn-cell(24), btn-cell(26), btn-cell(28),
-  btn-cell(30), btn-cell(32), btn-cell(36), btn-cell(40),
-  btn-cell(44), btn-cell(48), btn-cell(54), btn-cell(60),
-)
+// CM ruler at top — flush with paper edge
+#place(top + left, dx: -0.95in, dy: -0.9in, {
+  let pw    = 8.5in
+  let rb-y  = 4pt
+  let blk-h = 28pt
+  let tc-cm = 12pt
+  let tc-hf = 7pt
+  let tc-mm = 3.5pt
 
-#v(1fr)
-
-#{
-  // Tape-measure ruler spanning full text width
-  // Inches (ticks above baseline) · Centimeters (ticks below baseline)
-  let rb-y  = 22pt   // baseline y from block top
-  let blk-h = 46pt   // total block height
-  let ti-in = 14pt   // whole inch tick height
-  let ti-hf = 9pt    // ½" tick
-  let ti-qt = 6pt    // ¼" tick
-  let ti-ei = 3.5pt  // ⅛" tick
-  let ti-sx = 1.5pt  // 1/16" tick
-  let tc-cm = 11pt   // whole cm tick
-  let tc-hf = 6.5pt  // 5 mm tick
-  let tc-mm = 3pt    // 1 mm tick
-
-  block(width: 100%, height: blk-h)[
+  block(width: pw, height: blk-h)[
     #{
-      // Baseline
       place(left + top, dy: rb-y,
-        line(length: 100%, stroke: 0.7pt + ink)
+        line(length: pw, stroke: 0.7pt + ink)
       )
-
-      // Inch ticks above baseline (0 to ~6½")
-      for i in range(0, 106) {
-        let x   = float(i) * (1in / 16)
-        let rem = calc.rem(i, 16)
-        let t   = if rem == 0             { ti-in }
-             else if rem == 8             { ti-hf }
-             else if calc.rem(i, 4) == 0  { ti-qt }
-             else if calc.rem(i, 2) == 0  { ti-ei }
-             else                         { ti-sx }
-        place(left + top, dx: x, dy: rb-y - t,
-          line(start: (0pt, 0pt), end: (0pt, t), stroke: 0.5pt + ink)
-        )
-        if rem == 0 {
-          place(left + top, dx: x - 2.5pt, dy: 1pt,
-            text(size: 7pt, fill: ink, str(int(i / 16)))
-          )
-        }
-      }
-
-      // Cm ticks below baseline (0 to 16 cm)
-      for i in range(0, 17) {
+      for i in range(0, 22) {
         let xcm = float(i) * 10mm
-        if xcm <= 6.6in {
+        if xcm <= pw {
           place(left + top, dx: xcm, dy: rb-y,
             line(start: (0pt, 0pt), end: (0pt, tc-cm), stroke: 0.5pt + ink)
           )
           place(left + top, dx: xcm - 3pt, dy: rb-y + tc-cm + 1pt,
-            text(size: 7pt, fill: dim, str(i))
+            text(size: 7pt, fill: ink, str(i))
           )
           for j in range(1, 10) {
             let xmm = xcm + float(j) * 1mm
-            if xmm <= 6.6in {
+            if xmm <= pw {
               let tc = if j == 5 { tc-hf } else { tc-mm }
               place(left + top, dx: xmm, dy: rb-y,
                 line(start: (0pt, 0pt), end: (0pt, tc), stroke: 0.5pt + ink)
@@ -410,4 +371,79 @@
       }
     }
   ]
-}
+})
+
+#grid(
+  columns: (1fr, 1fr, 1fr, 1fr),
+  row-gutter: 20pt,
+  align: center,
+  btn-cell(14), btn-cell(16), btn-cell(18), btn-cell(20),
+  btn-cell(22), btn-cell(24), btn-cell(26), btn-cell(28),
+  btn-cell(30), btn-cell(32), btn-cell(36), btn-cell(40),
+  btn-cell(44), btn-cell(48), btn-cell(54), btn-cell(60),
+)
+
+// Ruler placed outside margins — bottom edge flush with paper edge
+// dx: -0.95in pulls left to paper edge; dy: 0.9in pushes down into bottom margin
+#place(bottom + left, dx: -0.95in, dy: 0.9in, {
+  let pw    = 8.5in   // full paper width
+  let rb-y  = 22pt
+  let blk-h = 46pt
+  let ti-in = 14pt
+  let ti-hf = 9pt
+  let ti-qt = 6pt
+  let ti-ei = 3.5pt
+  let ti-sx = 1.5pt
+  let tc-cm = 11pt
+  let tc-hf = 6.5pt
+  let tc-mm = 3pt
+
+  block(width: pw, height: blk-h)[
+    #{
+      place(left + top, dy: rb-y,
+        line(length: pw, stroke: 0.7pt + ink)
+      )
+
+      // Inch ticks — full 8.5" paper width
+      for i in range(0, 137) {
+        let x   = float(i) * (1in / 16)
+        let rem = calc.rem(i, 16)
+        let t   = if rem == 0            { ti-in }
+             else if rem == 8            { ti-hf }
+             else if calc.rem(i, 4) == 0 { ti-qt }
+             else if calc.rem(i, 2) == 0 { ti-ei }
+             else                        { ti-sx }
+        place(left + top, dx: x, dy: rb-y - t,
+          line(start: (0pt, 0pt), end: (0pt, t), stroke: 0.5pt + ink)
+        )
+        if rem == 0 {
+          place(left + top, dx: x - 2.5pt, dy: 1pt,
+            text(size: 7pt, fill: ink, str(int(i / 16)))
+          )
+        }
+      }
+
+      // Cm ticks — 0 to 21 cm (8.5" = 215.9 mm)
+      for i in range(0, 22) {
+        let xcm = float(i) * 10mm
+        if xcm <= pw {
+          place(left + top, dx: xcm, dy: rb-y,
+            line(start: (0pt, 0pt), end: (0pt, tc-cm), stroke: 0.5pt + ink)
+          )
+          place(left + top, dx: xcm - 3pt, dy: rb-y + tc-cm + 1pt,
+            text(size: 7pt, fill: dim, str(i))
+          )
+          for j in range(1, 10) {
+            let xmm = xcm + float(j) * 1mm
+            if xmm <= pw {
+              let tc = if j == 5 { tc-hf } else { tc-mm }
+              place(left + top, dx: xmm, dy: rb-y,
+                line(start: (0pt, 0pt), end: (0pt, tc), stroke: 0.5pt + ink)
+              )
+            }
+          }
+        }
+      }
+    }
+  ]
+})
