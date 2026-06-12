@@ -335,38 +335,75 @@
 
 #title-block("Button Sizes", "06 / 06")
 
-// CM ruler at top — flush with paper edge
+// CM ruler on left edge — full paper height, ticks pointing right
 #place(top + left, dx: -0.95in, dy: -0.9in, {
-  let pw    = 8.5in
-  let rb-y  = 4pt
-  let blk-h = 28pt
+  let ph    = 11in
+  let blk-w = 28pt
   let tc-cm = 12pt
   let tc-hf = 7pt
   let tc-mm = 3.5pt
 
-  block(width: pw, height: blk-h)[
+  block(width: blk-w, height: ph)[
     #{
-      place(left + top, dy: rb-y,
-        line(length: pw, stroke: 0.7pt + ink)
+      place(left + top, dx: blk-w,
+        line(start: (0pt, 0pt), end: (0pt, ph), stroke: 0.7pt + ink)
       )
-      for i in range(0, 22) {
-        let xcm = float(i) * 10mm
-        if xcm <= pw {
-          place(left + top, dx: xcm, dy: rb-y,
-            line(start: (0pt, 0pt), end: (0pt, tc-cm), stroke: 0.5pt + ink)
+      for i in range(0, 29) {
+        let y = float(i) * 10mm
+        if y <= ph {
+          place(left + top, dx: blk-w - tc-cm, dy: y,
+            line(start: (0pt, 0pt), end: (tc-cm, 0pt), stroke: 0.5pt + ink)
           )
-          place(left + top, dx: xcm - 3pt, dy: rb-y + tc-cm + 1pt,
-            text(size: 7pt, fill: ink, str(i))
-          )
+          if i > 0 {
+            place(left + top, dx: blk-w - tc-cm - 10pt, dy: y - 4pt,
+              text(size: 7pt, fill: ink, str(i))
+            )
+          }
           for j in range(1, 10) {
-            let xmm = xcm + float(j) * 1mm
-            if xmm <= pw {
+            let ymm = y + float(j) * 1mm
+            if ymm <= ph {
               let tc = if j == 5 { tc-hf } else { tc-mm }
-              place(left + top, dx: xmm, dy: rb-y,
-                line(start: (0pt, 0pt), end: (0pt, tc), stroke: 0.5pt + ink)
+              place(left + top, dx: blk-w - tc, dy: ymm,
+                line(start: (0pt, 0pt), end: (tc, 0pt), stroke: 0.5pt + ink)
               )
             }
           }
+        }
+      }
+    }
+  ]
+})
+
+// Imperial ruler on right edge — full paper height, ticks pointing left
+#place(top + right, dx: 0.95in, dy: -0.9in, {
+  let ph    = 11in
+  let blk-w = 28pt
+  let ti-in = 12pt
+  let ti-hf = 7pt
+  let ti-qt = 5pt
+  let ti-ei = 3pt
+  let ti-sx = 1.5pt
+
+  block(width: blk-w, height: ph)[
+    #{
+      place(left + top,
+        line(start: (0pt, 0pt), end: (0pt, ph), stroke: 0.7pt + ink)
+      )
+      for i in range(0, 177) {
+        let y   = float(i) * (1in / 16)
+        let rem = calc.rem(i, 16)
+        let t   = if rem == 0            { ti-in }
+             else if rem == 8            { ti-hf }
+             else if calc.rem(i, 4) == 0 { ti-qt }
+             else if calc.rem(i, 2) == 0 { ti-ei }
+             else                        { ti-sx }
+        place(left + top, dy: y,
+          line(start: (0pt, 0pt), end: (t, 0pt), stroke: 0.5pt + ink)
+        )
+        if rem == 0 and i > 0 {
+          place(left + top, dx: ti-in + 2pt, dy: y - 4pt,
+            text(size: 7pt, fill: ink, str(int(i / 16)))
+          )
         }
       }
     }
@@ -383,28 +420,22 @@
   btn-cell(44), btn-cell(48), btn-cell(54), btn-cell(60),
 )
 
-// Ruler placed outside margins — bottom edge flush with paper edge
-// dx: -0.95in pulls left to paper edge; dy: 0.9in pushes down into bottom margin
+// Imperial ruler at bottom — single scale, ticks pointing up
 #place(bottom + left, dx: -0.95in, dy: 0.9in, {
-  let pw    = 8.5in   // full paper width
+  let pw    = 8.5in
   let rb-y  = 22pt
-  let blk-h = 46pt
+  let blk-h = 28pt
   let ti-in = 14pt
   let ti-hf = 9pt
   let ti-qt = 6pt
   let ti-ei = 3.5pt
   let ti-sx = 1.5pt
-  let tc-cm = 11pt
-  let tc-hf = 6.5pt
-  let tc-mm = 3pt
 
   block(width: pw, height: blk-h)[
     #{
       place(left + top, dy: rb-y,
         line(length: pw, stroke: 0.7pt + ink)
       )
-
-      // Inch ticks — full 8.5" paper width
       for i in range(0, 137) {
         let x   = float(i) * (1in / 16)
         let rem = calc.rem(i, 16)
@@ -420,28 +451,6 @@
           place(left + top, dx: x - 2.5pt, dy: 1pt,
             text(size: 7pt, fill: ink, str(int(i / 16)))
           )
-        }
-      }
-
-      // Cm ticks — 0 to 21 cm (8.5" = 215.9 mm)
-      for i in range(0, 22) {
-        let xcm = float(i) * 10mm
-        if xcm <= pw {
-          place(left + top, dx: xcm, dy: rb-y,
-            line(start: (0pt, 0pt), end: (0pt, tc-cm), stroke: 0.5pt + ink)
-          )
-          place(left + top, dx: xcm - 3pt, dy: rb-y + tc-cm + 1pt,
-            text(size: 7pt, fill: dim, str(i))
-          )
-          for j in range(1, 10) {
-            let xmm = xcm + float(j) * 1mm
-            if xmm <= pw {
-              let tc = if j == 5 { tc-hf } else { tc-mm }
-              place(left + top, dx: xmm, dy: rb-y,
-                line(start: (0pt, 0pt), end: (0pt, tc), stroke: 0.5pt + ink)
-              )
-            }
-          }
         }
       }
     }
