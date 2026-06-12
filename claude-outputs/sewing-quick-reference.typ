@@ -410,6 +410,44 @@
   ]
 })
 
+// CM ruler at top — flush with paper edge
+#place(top + left, dx: -0.95in, dy: -0.9in, {
+  let pw    = 8.5in
+  let rb-y  = 4pt
+  let blk-h = 28pt
+  let tc-cm = 12pt
+  let tc-hf = 7pt
+  let tc-mm = 3.5pt
+
+  block(width: pw, height: blk-h)[
+    #{
+      place(left + top, dy: rb-y,
+        line(length: pw, stroke: 0.7pt + ink)
+      )
+      for i in range(0, 22) {
+        let xcm = float(i) * 10mm
+        if xcm <= pw {
+          place(left + top, dx: xcm, dy: rb-y,
+            line(start: (0pt, 0pt), end: (0pt, tc-cm), stroke: 0.5pt + ink)
+          )
+          place(left + top, dx: xcm - 3pt, dy: rb-y + tc-cm + 1pt,
+            text(size: 7pt, fill: ink, str(i))
+          )
+          for j in range(1, 10) {
+            let xmm = xcm + float(j) * 1mm
+            if xmm <= pw {
+              let tc = if j == 5 { tc-hf } else { tc-mm }
+              place(left + top, dx: xmm, dy: rb-y,
+                line(start: (0pt, 0pt), end: (0pt, tc), stroke: 0.5pt + ink)
+              )
+            }
+          }
+        }
+      }
+    }
+  ]
+})
+
 #grid(
   columns: (1fr, 1fr, 1fr, 1fr),
   row-gutter: 20pt,
