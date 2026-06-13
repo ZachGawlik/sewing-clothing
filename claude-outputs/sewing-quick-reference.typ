@@ -48,6 +48,140 @@
   text(size: 9.5pt, fill: dim)[#t]
 }
 
+// ── Rulers ───────────────────────────────────────────────────────────────────
+
+#let draw-rulers(pw, ph) = {
+  let blk   = 28pt
+  let tc-cm = 12pt; let tc-hf = 7pt; let tc-mm = 3.5pt
+  let ti-in = 12pt; let ti-hf = 7pt; let ti-qt = 5pt; let ti-ei = 3pt; let ti-sx = 1.5pt
+
+  // Left — vertical cm, ticks pointing right
+  place(top + left, dx: -0.95in, dy: -0.9in,
+    block(width: blk, height: ph)[
+      #{
+        place(left + top, dx: blk,
+          line(start: (0pt, 0pt), end: (0pt, ph), stroke: 0.7pt + ink)
+        )
+        for i in range(0, 30) {
+          let y = float(i) * 10mm
+          if y <= ph {
+            place(left + top, dx: blk - tc-cm, dy: y,
+              line(start: (0pt, 0pt), end: (tc-cm, 0pt), stroke: 0.5pt + ink)
+            )
+            if i > 0 {
+              place(left + top, dx: blk - tc-cm - 10pt, dy: y - 4pt,
+                text(size: 7pt, fill: ink, str(i))
+              )
+            }
+            for j in range(1, 10) {
+              let ymm = y + float(j) * 1mm
+              if ymm <= ph {
+                let t = if j == 5 { tc-hf } else { tc-mm }
+                place(left + top, dx: blk - t, dy: ymm,
+                  line(start: (0pt, 0pt), end: (t, 0pt), stroke: 0.5pt + ink)
+                )
+              }
+            }
+          }
+        }
+      }
+    ]
+  )
+
+  // Right — vertical imperial, ticks pointing left
+  place(top + right, dx: 0.95in, dy: -0.9in,
+    block(width: blk, height: ph)[
+      #{
+        place(left + top,
+          line(start: (0pt, 0pt), end: (0pt, ph), stroke: 0.7pt + ink)
+        )
+        for i in range(0, 180) {
+          let y   = float(i) * (1in / 16)
+          if y <= ph {
+            let rem = calc.rem(i, 16)
+            let t   = if rem == 0              { ti-in }
+                 else if rem == 8              { ti-hf }
+                 else if calc.rem(i, 4) == 0   { ti-qt }
+                 else if calc.rem(i, 2) == 0   { ti-ei }
+                 else                          { ti-sx }
+            place(left + top, dy: y,
+              line(start: (0pt, 0pt), end: (t, 0pt), stroke: 0.5pt + ink)
+            )
+            if rem == 0 and i > 0 {
+              place(left + top, dx: ti-in + 2pt, dy: y - 4pt,
+                text(size: 7pt, fill: ink, str(int(i / 16)))
+              )
+            }
+          }
+        }
+      }
+    ]
+  )
+
+  // Top — horizontal cm, ticks pointing down
+  place(top + left, dx: -0.95in, dy: -0.9in,
+    block(width: pw, height: blk)[
+      #{
+        let rb-y = 4pt
+        place(left + top, dy: rb-y,
+          line(length: pw, stroke: 0.7pt + ink)
+        )
+        for i in range(0, 30) {
+          let xcm = float(i) * 10mm
+          if xcm <= pw {
+            place(left + top, dx: xcm, dy: rb-y,
+              line(start: (0pt, 0pt), end: (0pt, tc-cm), stroke: 0.5pt + ink)
+            )
+            place(left + top, dx: xcm - 3pt, dy: rb-y + tc-cm + 1pt,
+              text(size: 7pt, fill: ink, str(i))
+            )
+            for j in range(1, 10) {
+              let xmm = xcm + float(j) * 1mm
+              if xmm <= pw {
+                let t = if j == 5 { tc-hf } else { tc-mm }
+                place(left + top, dx: xmm, dy: rb-y,
+                  line(start: (0pt, 0pt), end: (0pt, t), stroke: 0.5pt + ink)
+                )
+              }
+            }
+          }
+        }
+      }
+    ]
+  )
+
+  // Bottom — horizontal imperial, ticks pointing up
+  place(bottom + left, dx: -0.95in, dy: 0.9in,
+    block(width: pw, height: 28pt)[
+      #{
+        let rb-y = 22pt
+        place(left + top, dy: rb-y,
+          line(length: pw, stroke: 0.7pt + ink)
+        )
+        for i in range(0, 180) {
+          let x   = float(i) * (1in / 16)
+          if x <= pw {
+            let rem = calc.rem(i, 16)
+            let t   = if rem == 0              { ti-in }
+                 else if rem == 8              { ti-hf }
+                 else if calc.rem(i, 4) == 0   { ti-qt }
+                 else if calc.rem(i, 2) == 0   { ti-ei }
+                 else                          { ti-sx }
+            place(left + top, dx: x, dy: rb-y - t,
+              line(start: (0pt, 0pt), end: (0pt, t), stroke: 0.5pt + ink)
+            )
+            if rem == 0 {
+              place(left + top, dx: x - 2.5pt, dy: 1pt,
+                text(size: 7pt, fill: ink, str(int(i / 16)))
+              )
+            }
+          }
+        }
+      }
+    ]
+  )
+}
+
 // ── Page 1: Ease Allowances ───────────────────────────────────────────────────
 
 #set page(
@@ -63,6 +197,7 @@
 )
 
 #title-block("Ease Allowances", "01 / 06")
+#draw-rulers(11in, 8.5in)
 
 #table(
   columns: (1.1fr, 0.8fr, 0.8fr, 0.8fr, 2.2fr),
@@ -91,6 +226,7 @@
 )
 
 #title-block("Stitch Stretch Capacity", "02 / 06")
+#draw-rulers(8.5in, 11in)
 
 #table(
   columns: (2fr, 0.7fr, 2.3fr),
@@ -132,6 +268,7 @@
 }
 
 #title-block("Needle & Thread", "03 / 06")
+#draw-rulers(8.5in, 11in)
 
 #table(
   columns: (auto, auto, 1fr),
@@ -207,6 +344,7 @@
 )
 
 #title-block("Inches ↔ Centimeters", "04 / 06")
+#draw-rulers(8.5in, 11in)
 
 #grid(
   columns: (auto, 1fr),
@@ -280,6 +418,7 @@
 )
 
 #title-block("oz/yd² ↔ GSM", "05 / 06")
+#draw-rulers(8.5in, 11in)
 
 #grid(
   columns: (auto, auto),
@@ -334,119 +473,7 @@
 }
 
 #title-block("Button Sizes", "06 / 06")
-
-// CM ruler on left edge — full paper height, ticks pointing right
-#place(top + left, dx: -0.95in, dy: -0.9in, {
-  let ph    = 11in
-  let blk-w = 28pt
-  let tc-cm = 12pt
-  let tc-hf = 7pt
-  let tc-mm = 3.5pt
-
-  block(width: blk-w, height: ph)[
-    #{
-      place(left + top, dx: blk-w,
-        line(start: (0pt, 0pt), end: (0pt, ph), stroke: 0.7pt + ink)
-      )
-      for i in range(0, 29) {
-        let y = float(i) * 10mm
-        if y <= ph {
-          place(left + top, dx: blk-w - tc-cm, dy: y,
-            line(start: (0pt, 0pt), end: (tc-cm, 0pt), stroke: 0.5pt + ink)
-          )
-          if i > 0 {
-            place(left + top, dx: blk-w - tc-cm - 10pt, dy: y - 4pt,
-              text(size: 7pt, fill: ink, str(i))
-            )
-          }
-          for j in range(1, 10) {
-            let ymm = y + float(j) * 1mm
-            if ymm <= ph {
-              let tc = if j == 5 { tc-hf } else { tc-mm }
-              place(left + top, dx: blk-w - tc, dy: ymm,
-                line(start: (0pt, 0pt), end: (tc, 0pt), stroke: 0.5pt + ink)
-              )
-            }
-          }
-        }
-      }
-    }
-  ]
-})
-
-// Imperial ruler on right edge — full paper height, ticks pointing left
-#place(top + right, dx: 0.95in, dy: -0.9in, {
-  let ph    = 11in
-  let blk-w = 28pt
-  let ti-in = 12pt
-  let ti-hf = 7pt
-  let ti-qt = 5pt
-  let ti-ei = 3pt
-  let ti-sx = 1.5pt
-
-  block(width: blk-w, height: ph)[
-    #{
-      place(left + top,
-        line(start: (0pt, 0pt), end: (0pt, ph), stroke: 0.7pt + ink)
-      )
-      for i in range(0, 177) {
-        let y   = float(i) * (1in / 16)
-        let rem = calc.rem(i, 16)
-        let t   = if rem == 0            { ti-in }
-             else if rem == 8            { ti-hf }
-             else if calc.rem(i, 4) == 0 { ti-qt }
-             else if calc.rem(i, 2) == 0 { ti-ei }
-             else                        { ti-sx }
-        place(left + top, dy: y,
-          line(start: (0pt, 0pt), end: (t, 0pt), stroke: 0.5pt + ink)
-        )
-        if rem == 0 and i > 0 {
-          place(left + top, dx: ti-in + 2pt, dy: y - 4pt,
-            text(size: 7pt, fill: ink, str(int(i / 16)))
-          )
-        }
-      }
-    }
-  ]
-})
-
-// CM ruler at top — flush with paper edge
-#place(top + left, dx: -0.95in, dy: -0.9in, {
-  let pw    = 8.5in
-  let rb-y  = 4pt
-  let blk-h = 28pt
-  let tc-cm = 12pt
-  let tc-hf = 7pt
-  let tc-mm = 3.5pt
-
-  block(width: pw, height: blk-h)[
-    #{
-      place(left + top, dy: rb-y,
-        line(length: pw, stroke: 0.7pt + ink)
-      )
-      for i in range(0, 22) {
-        let xcm = float(i) * 10mm
-        if xcm <= pw {
-          place(left + top, dx: xcm, dy: rb-y,
-            line(start: (0pt, 0pt), end: (0pt, tc-cm), stroke: 0.5pt + ink)
-          )
-          place(left + top, dx: xcm - 3pt, dy: rb-y + tc-cm + 1pt,
-            text(size: 7pt, fill: ink, str(i))
-          )
-          for j in range(1, 10) {
-            let xmm = xcm + float(j) * 1mm
-            if xmm <= pw {
-              let tc = if j == 5 { tc-hf } else { tc-mm }
-              place(left + top, dx: xmm, dy: rb-y,
-                line(start: (0pt, 0pt), end: (0pt, tc), stroke: 0.5pt + ink)
-              )
-            }
-          }
-        }
-      }
-    }
-  ]
-})
+#draw-rulers(8.5in, 11in)
 
 #grid(
   columns: (1fr, 1fr, 1fr, 1fr),
@@ -457,40 +484,3 @@
   btn-cell(30), btn-cell(32), btn-cell(36), btn-cell(40),
   btn-cell(44), btn-cell(48), btn-cell(54), btn-cell(60),
 )
-
-// Imperial ruler at bottom — single scale, ticks pointing up
-#place(bottom + left, dx: -0.95in, dy: 0.9in, {
-  let pw    = 8.5in
-  let rb-y  = 22pt
-  let blk-h = 28pt
-  let ti-in = 14pt
-  let ti-hf = 9pt
-  let ti-qt = 6pt
-  let ti-ei = 3.5pt
-  let ti-sx = 1.5pt
-
-  block(width: pw, height: blk-h)[
-    #{
-      place(left + top, dy: rb-y,
-        line(length: pw, stroke: 0.7pt + ink)
-      )
-      for i in range(0, 137) {
-        let x   = float(i) * (1in / 16)
-        let rem = calc.rem(i, 16)
-        let t   = if rem == 0            { ti-in }
-             else if rem == 8            { ti-hf }
-             else if calc.rem(i, 4) == 0 { ti-qt }
-             else if calc.rem(i, 2) == 0 { ti-ei }
-             else                        { ti-sx }
-        place(left + top, dx: x, dy: rb-y - t,
-          line(start: (0pt, 0pt), end: (0pt, t), stroke: 0.5pt + ink)
-        )
-        if rem == 0 {
-          place(left + top, dx: x - 2.5pt, dy: 1pt,
-            text(size: 7pt, fill: ink, str(int(i / 16)))
-          )
-        }
-      }
-    }
-  ]
-})
