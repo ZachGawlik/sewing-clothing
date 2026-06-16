@@ -50,13 +50,13 @@
 
 // ── Rulers ───────────────────────────────────────────────────────────────────
 
-#let draw-rulers(pw, ph) = {
+#let draw-rulers(pw, ph, dx-cal: 0pt, dy-cal: 0pt) = {
   let blk   = 28pt
   let tc-cm = 12pt; let tc-hf = 7pt; let tc-mm = 3.5pt
   let ti-in = 12pt; let ti-hf = 7pt; let ti-qt = 5pt; let ti-ei = 3pt; let ti-sx = 1.5pt
 
   // Left — vertical cm, ticks pointing right
-  place(top + left, dx: -0.575in, dy: -0.9in - 2mm,
+  place(top + left, dx: -0.575in, dy: -0.9in - 0.125in + dy-cal,
     block(width: blk, height: ph)[
       #{
         place(left + top, dx: blk,
@@ -89,7 +89,7 @@
   )
 
   // Right — vertical imperial, ticks pointing left
-  place(top + right, dx: 0.575in, dy: -0.9in - 2mm,
+  place(top + right, dx: 0.575in, dy: -0.9in - 0.125in + dy-cal,
     block(width: blk, height: ph)[
       #{
         place(left + top,
@@ -119,7 +119,7 @@
   )
 
   // Top — horizontal cm, ticks pointing down
-  place(top + left, dx: -0.95in, dy: -0.4in,
+  place(top + left, dx: -0.95in + dx-cal, dy: -0.4in,
     block(width: pw, height: blk)[
       #{
         let rb-y = 4pt
@@ -151,7 +151,7 @@
   )
 
   // Bottom — horizontal imperial, ticks pointing up
-  place(bottom + left, dx: -0.95in, dy: 0.4in,
+  place(bottom + left, dx: -0.95in + dx-cal, dy: 0.4in,
     block(width: pw, height: 28pt)[
       #{
         let rb-y = 22pt
@@ -197,7 +197,7 @@
 )
 
 #title-block("Ease Allowances", "01 / 06")
-#draw-rulers(11in, 8.5in)
+#draw-rulers(11in, 8.5in, dx-cal: -2mm, dy-cal: 2mm)
 
 #table(
   columns: (1.1fr, 0.8fr, 0.8fr, 0.8fr, 2.2fr),
