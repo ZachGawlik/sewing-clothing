@@ -52,7 +52,7 @@
 
 #let print-cal = 0.125in
 
-#let draw-rulers(pw, ph, dx-cal: 0pt, dy-cal: 0pt) = {
+#let draw-rulers(pw, ph, dx-cal: 0pt, dy-cal: 0pt, tb-outset: 0pt) = {
   let blk   = 28pt
   let tc-cm = 12pt; let tc-hf = 7pt; let tc-mm = 3.5pt
   let ti-in = 12pt; let ti-hf = 7pt; let ti-qt = 5pt; let ti-ei = 3pt; let ti-sx = 1.5pt
@@ -121,7 +121,7 @@
   )
 
   // Top — horizontal cm, ticks pointing down
-  place(top + left, dx: -0.95in + dx-cal, dy: -0.4in,
+  place(top + left, dx: -0.95in + dx-cal, dy: -0.4in - tb-outset,
     block(width: pw, height: blk)[
       #{
         let rb-y = 4pt
@@ -153,7 +153,7 @@
   )
 
   // Bottom — horizontal imperial, ticks pointing up
-  place(bottom + left, dx: -0.95in + dx-cal, dy: 0.4in,
+  place(bottom + left, dx: -0.95in + dx-cal, dy: 0.4in + tb-outset,
     block(width: pw, height: 28pt)[
       #{
         let rb-y = 22pt
@@ -207,10 +207,10 @@
   stroke: tbl-stroke,
   inset: (x: 10pt, y: 10pt),
   col-head[Fit], col-head[Bust], col-head[Waist], col-head[Hips], col-head[Typical Application],
-  [Very close / fitted], [0–1″],    [0–½″],  [0–1″],   [Corsetry, swimwear, bodysuits],
-  [Fitted],              [1½–2½″],  [½–1″],  [1½–2″],  [Fitted bodice, sheath dress, pencil skirt],
-  [Semi-fitted],         [2½–4″],   [1–2″],  [2½–3″],  [Tailored jacket, A-line skirt],
-  [Relaxed],             [4–6″],    [2–4″],  [4–5″],   [Casual shirt, loose dress, relaxed trousers],
+  [Very close / fitted], [0 – 1″],    [0 – ½″],  [0 – 1″],   [Corsetry, swimwear, bodysuits],
+  [Fitted],              [1½ – 2½″],  [½ – 1″],  [1½ – 2″],  [Fitted bodice, sheath dress, pencil skirt],
+  [Semi-fitted],         [2½ – 4″],   [1 – 2″],  [2½ – 3″],  [Tailored jacket, A-line skirt],
+  [Relaxed],             [4 – 6″],    [2 – 4″],  [4 – 5″],   [Casual shirt, loose dress, relaxed trousers],
   [Oversized],           [6″+],     [4″+],   [5″+],    [Boxy coat, volume pieces, drop-shoulder],
 )
 #line(length: 100%, stroke: 1.5pt + ink)
@@ -228,7 +228,7 @@
 )
 
 #title-block("Stitch Stretch Capacity", "02 / 06")
-#draw-rulers(8.5in, 11in)
+#draw-rulers(8.5in, 11in, tb-outset: 0.25in)
 
 #table(
   columns: (2fr, 0.7fr, 2.3fr),
@@ -270,7 +270,7 @@
 }
 
 #title-block("Needle & Thread", "03 / 06")
-#draw-rulers(8.5in, 11in)
+#draw-rulers(8.5in, 11in, tb-outset: 0.25in)
 
 #table(
   columns: (auto, auto, 1fr),
@@ -327,47 +327,49 @@
   fill: paper,
 )
 
-#let make-inch-rows(start, end) = {
+#let make-int-range(start, end) = range(start, end + 1)
+
+#let make-inch-rows(nums) = {
   let rows = ()
-  for i in range(start, end + 1) {
+  for i in nums {
     rows.push([#i])
     rows.push([#calc.round(i * 2.54, digits: 1)])
   }
   rows
 }
 
-#let inch-sub-table(start, end) = table(
+#let inch-sub-table(rows) = table(
   columns: (auto, auto),
   fill: tbl-fill,
   stroke: tbl-stroke,
   inset: (x: 8pt, y: 4pt),
   col-head[in], col-head[cm],
-  ..make-inch-rows(start, end),
+  ..rows,
 )
 
-#let make-cm-rows(start, end) = {
+#let make-cm-rows(nums) = {
   let rows = ()
-  for i in range(start, end + 1) {
+  for i in nums {
     rows.push([#i])
     rows.push([#calc.round(i / 2.54, digits: 2)])
   }
   rows
 }
 
-#let cm-sub-table(start, end) = table(
+#let cm-sub-table(rows) = table(
   columns: (auto, auto),
   fill: tbl-fill,
   stroke: tbl-stroke,
   inset: (x: 8pt, y: 4pt),
   col-head[cm], col-head[in],
-  ..make-cm-rows(start, end),
+  ..rows,
 )
 
-#let frac32-table = {
+#let frac16-table = {
   let rows = ()
-  for x in range(1, 32, step: 2) {
-    rows.push([#str(x)/32″])
-    rows.push([#calc.round(float(x) / 32, digits: 3)])
+  for x in range(1, 16, step: 1) {
+    rows.push([#str(x)/16″])
+    rows.push([#calc.round(float(x) / 16, digits: 4)])
   }
   table(
     columns: (auto, auto),
@@ -379,8 +381,7 @@
   )
 }
 
-#title-block("Inches ↔ Centimeters", "04 / 06")
-#draw-rulers(8.5in, 11in)
+#draw-rulers(8.5in, 11in, tb-outset: 0.25in)
 
 #grid(
   columns: (auto, 1fr),
@@ -414,9 +415,9 @@
   grid(
     columns: (1fr, 1fr, 1fr),
     gutter: 16pt,
-    inch-sub-table(1, 20),
-    inch-sub-table(21, 40),
-    inch-sub-table(41, 60),
+    inch-sub-table(make-inch-rows(make-int-range(1, 20))),
+    inch-sub-table(make-inch-rows(make-int-range(21, 40))),
+    inch-sub-table(make-inch-rows(make-int-range(41, 60))),
   ),
 )
 
@@ -427,13 +428,14 @@
   gutter: 16pt,
   align: top,
   grid(
-    columns: (1fr, 1fr, 1fr),
+    columns: (1fr, 1fr, 1fr, 1fr),
     gutter: 16pt,
-    cm-sub-table(1, 20),
-    cm-sub-table(21, 40),
-    cm-sub-table(41, 60),
+    cm-sub-table(make-cm-rows(range(1, 10).map(x => float(x) / 10))),
+    cm-sub-table(make-cm-rows(make-int-range(1, 20))),
+    cm-sub-table(make-cm-rows(make-int-range(21, 40))),
+    cm-sub-table(make-cm-rows(make-int-range(41, 60))),
   ),
-  frac32-table,
+  frac16-table,
 )
 
 // ── Page 6: oz/yd² ↔ GSM ─────────────────────────────────────────────────────
@@ -470,7 +472,7 @@
 )
 
 #title-block("oz/yd² ↔ GSM", "05 / 06")
-#draw-rulers(8.5in, 11in)
+#draw-rulers(8.5in, 11in, tb-outset: 0.25in)
 
 #grid(
   columns: (auto, auto),
@@ -525,7 +527,7 @@
 }
 
 #title-block("Button Sizes", "06 / 06")
-#draw-rulers(8.5in, 11in)
+#draw-rulers(8.5in, 11in, tb-outset: 0.25in)
 
 #grid(
   columns: (1fr, 1fr, 1fr, 1fr),
