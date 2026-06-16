@@ -50,13 +50,15 @@
 
 // ── Rulers ───────────────────────────────────────────────────────────────────
 
+#let print-cal = 0.125in
+
 #let draw-rulers(pw, ph, dx-cal: 0pt, dy-cal: 0pt) = {
   let blk   = 28pt
   let tc-cm = 12pt; let tc-hf = 7pt; let tc-mm = 3.5pt
   let ti-in = 12pt; let ti-hf = 7pt; let ti-qt = 5pt; let ti-ei = 3pt; let ti-sx = 1.5pt
 
   // Left — vertical cm, ticks pointing right
-  place(top + left, dx: -0.575in, dy: -0.9in - 0.125in + dy-cal,
+  place(top + left, dx: -0.575in, dy: -0.9in - print-cal + dy-cal,
     block(width: blk, height: ph)[
       #{
         place(left + top, dx: blk,
@@ -89,7 +91,7 @@
   )
 
   // Right — vertical imperial, ticks pointing left
-  place(top + right, dx: 0.575in, dy: -0.9in - 0.125in + dy-cal,
+  place(top + right, dx: 0.575in, dy: -0.9in - print-cal + dy-cal,
     block(width: blk, height: ph)[
       #{
         place(left + top,
@@ -197,7 +199,7 @@
 )
 
 #title-block("Ease Allowances", "01 / 06")
-#draw-rulers(11in, 8.5in, dx-cal: -2mm, dy-cal: 2mm)
+#draw-rulers(11in, 8.5in, dx-cal: -print-cal, dy-cal: print-cal)
 
 #table(
   columns: (1.1fr, 0.8fr, 0.8fr, 0.8fr, 2.2fr),
@@ -343,6 +345,40 @@
   ..make-inch-rows(start, end),
 )
 
+#let make-cm-rows(start, end) = {
+  let rows = ()
+  for i in range(start, end + 1) {
+    rows.push([#i])
+    rows.push([#calc.round(i / 2.54, digits: 2)])
+  }
+  rows
+}
+
+#let cm-sub-table(start, end) = table(
+  columns: (auto, auto),
+  fill: tbl-fill,
+  stroke: tbl-stroke,
+  inset: (x: 8pt, y: 4pt),
+  col-head[cm], col-head[in],
+  ..make-cm-rows(start, end),
+)
+
+#let frac32-table = {
+  let rows = ()
+  for x in range(1, 32, step: 2) {
+    rows.push([#str(x)/32″])
+    rows.push([#calc.round(float(x) / 32, digits: 3)])
+  }
+  table(
+    columns: (auto, auto),
+    fill: tbl-fill,
+    stroke: tbl-stroke,
+    inset: (x: 8pt, y: 4pt),
+    col-head[frac], col-head[in],
+    ..rows,
+  )
+}
+
 #title-block("Inches ↔ Centimeters", "04 / 06")
 #draw-rulers(8.5in, 11in)
 
@@ -382,6 +418,22 @@
     inch-sub-table(21, 40),
     inch-sub-table(41, 60),
   ),
+)
+
+#v(1.2em)
+
+#grid(
+  columns: (1fr, auto),
+  gutter: 16pt,
+  align: top,
+  grid(
+    columns: (1fr, 1fr, 1fr),
+    gutter: 16pt,
+    cm-sub-table(1, 20),
+    cm-sub-table(21, 40),
+    cm-sub-table(41, 60),
+  ),
+  frac32-table,
 )
 
 // ── Page 6: oz/yd² ↔ GSM ─────────────────────────────────────────────────────
