@@ -56,7 +56,7 @@
   let ti-in = 12pt; let ti-hf = 7pt; let ti-qt = 5pt; let ti-ei = 3pt; let ti-sx = 1.5pt
 
   // Left — vertical cm, ticks pointing right
-  place(top + left, dx: -0.575in, dy: -0.9in,
+  place(top + left, dx: -0.575in, dy: -0.9in - 2mm,
     block(width: blk, height: ph)[
       #{
         place(left + top, dx: blk,
@@ -89,7 +89,7 @@
   )
 
   // Right — vertical imperial, ticks pointing left
-  place(top + right, dx: 0.575in, dy: -0.9in,
+  place(top + right, dx: 0.575in, dy: -0.9in - 2mm,
     block(width: blk, height: ph)[
       #{
         place(left + top,
