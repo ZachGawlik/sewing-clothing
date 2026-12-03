@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "next lint",
     "test": "jest",
-    "format": "prettier --write '**/*.{js,jsx,ts,tsx,md}'"
+    "format": "prettier --write '**/*.{js,jsx,ts,tsx,md}'",
+    "build-pdf": "typst compile claude-outputs/sewing-quick-reference.typ claude-outputs/sewing-quick-reference.pdf"
   },
   "engines": {
     "node": "18.x || 20.x"
